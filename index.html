@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Growth Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Investment Growth Calculator</h1>
+            <p>See how your money can grow with the power of compound interest</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="startCapital">💼 Starting Capital ($)</label>
+                <input type="number" id="startCapital" min="0" step="100" placeholder="10000">
+            </div>
+            <div class="input-group">
+                <label for="monthlyPayment">📅 Monthly Payment ($)</label>
+                <input type="number" id="monthlyPayment" min="0" step="50" placeholder="500">
+            </div>
+            <div class="input-group">
+                <label for="yearPercent">📈 Annual ROI (%)</label>
+                <input type="number" id="yearPercent" min="0" max="50" step="0.1" placeholder="10">
+            </div>
+            <div class="input-group">
+                <label for="inflationAdjusted">🏦 Inflation Adjustment</label>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                    <input type="checkbox" id="inflationAdjusted" style="width: auto; transform: scale(1.2);">
+                    <span style="font-size: 0.95em; color: #666;">Adjust for 4% annual inflation</span>
+                </div>
+                <small style="color: #888; font-size: 0.85em; margin-top: 5px; display: block;">
+                    Shows purchasing power in today's dollars
+                </small>
+            </div>
+        </div>
+
+        <button class="calculate-btn" onclick="calculateGrowth()">
+            🚀 Calculate Investment Growth
+        </button>
+
+        <div class="results-section" id="resultsSection">
+            <div class="summary" id="summary"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Years</th>
+                            <th>Final Amount</th>
+                            <th>Total Contributed</th>
+                            <th>Growth</th>
+                            <th>Real Return</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Investment Growth Over Time</div>
+                <div class="inflation-info" id="inflationInfo" style="text-align: center; margin-bottom: 15px; font-size: 0.9em; color: #666; display: none;">
+                    📊 Values adjusted for 4% annual inflation (purchasing power in today's dollars)
+                </div>
+                <div class="chart-controls" style="text-align: center; margin-bottom: 20px;">
+                    <label style="margin-right: 20px;">
+                        <input type="radio" name="chartView" value="all" checked style="margin-right: 5px;">
+                        Show All Years (1-50)
+                    </label>
+                    <label>
+                        <input type="radio" name="chartView" value="intervals" style="margin-right: 5px;">
+                        Show 5-Year Intervals
+                    </label>
+                </div>
+                <div class="bar-chart" id="barChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
